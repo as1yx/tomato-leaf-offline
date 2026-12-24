@@ -1,0 +1,93 @@
+{
+  "models": {
+    "pc.health": {
+      "path": "models/pc/tomato.onnx",
+      "source": "results/lamp/candidate/tomato.onnx",
+      "sha256": "03c28ecd3e5d5d47e45c265ff85928c17433761b88ae963524c496233830a17f",
+      "bytes": 5662801
+    },
+    "pc.symptoms": {
+      "path": "models/pc/symptoms.onnx",
+      "source": "results/wilt/prototype/symptoms.onnx",
+      "sha256": "92f5aa78031591d9770c3790d4055dea9bc364d6111bb8f53c77140fc51401ee",
+      "bytes": 5333316
+    },
+    "k230.health": {
+      "path": "models/k230/t3627cfcbc5fb_health.kmodel",
+      "source": "deploy/pair360/t3627cfcbc5fb_health.kmodel",
+      "sha256": "473c7483c5462511a63af4ffd953c61098a6cc0c0ea2f27ab38b81e05a522300",
+      "bytes": 1775912
+    },
+    "k230.symptoms": {
+      "path": "models/k230/t3627cfcbc5fb_wilt.kmodel",
+      "source": "deploy/pair360/t3627cfcbc5fb_wilt.kmodel",
+      "sha256": "21f29e2461922d38520913a3164d75044da360def4ef0f492cf76cbb1db99a7d",
+      "bytes": 1690440
+    }
+  },
+  "samples": [
+    {
+      "path": "samples/healthy.jpg",
+      "source": "data/tomato/images/e56dba545543bf200b9c.jpg",
+      "sha256": "3635ad6a88cb364c4c54668207f6687848b180d6bc5d4356a8f0b05f81682373",
+      "bytes": 17114,
+      "id": "healthy",
+      "sourceLabel": "Healthy",
+      "input_sha256": "af0f06b86747e865416186944df3e20ae85148fa03d200c80e39e2649c1a4803",
+      "pc": {
+        "unhealthy": 0.02161133977827498,
+        "lesion": null,
+        "label": "healthy"
+      },
+      "simulator": {
+        "unhealthy": 0.01701262393370901,
+        "lesion": null,
+        "label": "healthy"
+      }
+    },
+    {
+      "path": "samples/wilt.png",
+      "source": "data/wilt/crops/5ff73cb97717903256021f8f4b3de075f2eb0d3332b3378710426d4269908b72.png",
+      "sha256": "cd80fa870390f1f486c19a75f9e104400e972238e360fdb5db3c249971ade9e0",
+      "bytes": 130593,
+      "id": "wilt",
+      "sourceLabel": "Wilt",
+      "input_sha256": "e31aad70d62802f0584cff8f5985445a502002e961bf89569b997de45f6b3afc",
+      "pc": {
+        "unhealthy": 0.9307447204003491,
+        "lesion": 0.03952967186113607,
+        "label": "wilt"
+      },
+      "simulator": {
+        "unhealthy": 0.922202551391991,
+        "lesion": 0.045862664156542186,
+        "label": "wilt"
+      }
+    },
+    {
+      "path": "samples/lesion.jpg",
+      "source": "data/tomato/images/8614aebe405a24cf31ba.jpg",
+      "sha256": "be105eeeb0d55845032506e2758ccb064f31dcbe51adaaf4018a4d507eefacd6",
+      "bytes": 13096,
+      "id": "lesion",
+      "sourceLabel": "PlantVillage",
+      "input_sha256": "71287fbaa59626896908c9be4d73a6c0eaa588bc8562983d53e325ae8c6dd0fb",
+      "pc": {
+        "unhealthy": 0.9977703419276956,
+        "lesion": 0.9889730158999763,
+        "label": "lesion"
+      },
+      "simulator": {
+        "unhealthy": 0.9958418393537732,
+        "lesion": 0.9886243997611625,
+        "label": "lesion"
+      }
+    }
+  ],
+  "thresholds": {
+    "unhealthy": 0.38,
+    "lesion": 0.5
+  },
+  "reference": "results/wilt/uint8/paired.csv",
+  "simulator": "nncase PC simulation, not live board output"
+}

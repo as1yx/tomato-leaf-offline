@@ -1,0 +1,17 @@
+# 密钥：绝不上传
+runtime/agent.json
+dist/runtime/agent.json
+
+# 构建产物与依赖缓存
+dist/
+web/node_modules/
+web/dist/
+node_modules/
+*.exe
+dist-tomato-leaf-offline.zip
+
+# 临时文件
+scripts/_tmp/
+
+# 录屏与截图（本次不上传）
+docs/recordings/

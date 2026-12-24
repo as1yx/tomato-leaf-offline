@@ -1,0 +1,6 @@
+{
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "apiKey": "",
+  "model": "openrouter/auto",
+  "system": ""
+}

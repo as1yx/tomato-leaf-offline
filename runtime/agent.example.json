@@ -1,0 +1,6 @@
+{
+  "baseUrl": "https://你的服务地址/v1",
+  "apiKey": "在这里写入你的 API Key",
+  "model": "你的模型名称",
+  "system": ""
+}
