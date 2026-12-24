@@ -2,16 +2,53 @@ interface Props {
   onChoose: (kind: "live" | "demo") => void;
 }
 
+interface LeafProps {
+  x: number;
+  y: number;
+  size: number;
+  rotate: number;
+  fill?: number;
+  width?: number;
+}
+
+// 一片叶子：卵形、基部偏宽、叶尖收窄、叶柄外伸、叶脉前倾。
+// 特意不做上下对称的杏仁形加一条中线——那样会被看成嘴唇。
+function Leaf({ x, y, size, rotate, fill = 0.14, width = 2.2 }: LeafProps) {
+  const s = size / 100;
+  const n = (v: number) => Math.round(v * s * 10) / 10;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rotate})`} strokeWidth={width}>
+      <path
+        d={`M0 0C${n(18)} ${n(-36)} ${n(60)} ${n(-30)} ${n(100)} 0C${n(64)} ${n(24)} ${n(22)} ${n(30)} 0 0Z`}
+        fill="currentColor"
+        fillOpacity={fill}
+      />
+      <path d={`M0 0C${n(28)} ${n(-4)} ${n(62)} ${n(-3)} ${n(94)} ${n(-1)}`} />
+      <path
+        d={[
+          `M${n(20)} ${n(-2)}Q${n(30)} ${n(-14)} ${n(37)} ${n(-20)}`,
+          `M${n(42)} ${n(-3)}Q${n(52)} ${n(-13)} ${n(60)} ${n(-19)}`,
+          `M${n(64)} ${n(-3)}Q${n(71)} ${n(-9)} ${n(76)} ${n(-10.5)}`,
+          `M${n(24)} ${n(-1)}Q${n(32)} ${n(9)} ${n(40)} ${n(15)}`,
+          `M${n(46)} ${n(-2)}Q${n(54)} ${n(6)} ${n(62)} ${n(11)}`,
+          `M${n(66)} ${n(-2)}Q${n(72)} ${n(3)} ${n(78)} ${n(6)}`,
+        ].join("")}
+        strokeWidth={Math.max(1, width * 0.62)}
+        opacity="0.62"
+      />
+      <path d={`M0 0C${n(-8)} ${n(1)} ${n(-15)} ${n(6)} ${n(-21)} ${n(13)}`} />
+    </g>
+  );
+}
+
 // Line art of the two ways in. The colour comes from the surrounding
 // element, so the drawings follow the palette of the page.
 function LiveArt() {
   return (
     <svg viewBox="0 0 240 120" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M22 40V26h16M202 26h16v14M218 80v14h-16M38 94H22V80" />
-      <path d="M78 60Q120 22 162 60Q120 98 78 60Z" fill="currentColor" fillOpacity="0.14" />
-      <path d="M78 60H162" />
-      <path d="M104 60l14-14M120 60l14-14M136 60l12-12M104 60l14 14M120 60l14 14M136 60l12 12" strokeWidth="1.6" opacity="0.6" />
-      <path d="M36 60H204" strokeDasharray="5 9" strokeWidth="1.8" opacity="0.55" />
+      <Leaf x={70} y={78} size={104} rotate={-18} fill={0.14} width={2.4} />
+      <path d="M36 62H204" strokeDasharray="5 9" strokeWidth="1.8" opacity="0.55" />
     </svg>
   );
 }
@@ -22,8 +59,7 @@ function DemoArt() {
       <rect x="46" y="16" width="118" height="70" rx="10" opacity="0.3" />
       <rect x="60" y="27" width="118" height="70" rx="10" opacity="0.55" />
       <rect x="74" y="38" width="118" height="70" rx="10" fill="currentColor" fillOpacity="0.08" />
-      <path d="M104 73Q133 48 162 73Q133 98 104 73Z" fill="currentColor" fillOpacity="0.16" />
-      <path d="M104 73H162" strokeWidth="1.8" />
+      <Leaf x={102} y={88} size={68} rotate={-20} fill={0.16} width={2.2} />
       <circle cx="96" cy="114" r="3" fill="currentColor" />
       <circle cx="112" cy="114" r="3" opacity="0.45" />
       <circle cx="128" cy="114" r="3" opacity="0.45" />
@@ -37,10 +73,8 @@ export function EntryView({ onChoose }: Props) {
   return (
     <div className="entry">
       <div className="entry-bg" aria-hidden="true">
-        <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M40 200Q200 40 360 200Q200 360 40 200Z" fill="currentColor" fillOpacity="0.5" />
-          <path d="M40 200H360" />
-          <path d="M120 200l50-58M200 200l50-58M280 200l40-48M120 200l50 58M200 200l50 58M280 200l40 48" />
+        <svg viewBox="0 0 400 400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <Leaf x={40} y={330} size={320} rotate={-30} fill={0.5} width={2} />
         </svg>
       </div>
 
