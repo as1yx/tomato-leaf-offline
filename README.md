@@ -116,6 +116,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\frontss\app\start.ps1
 可问：三个样例的分数与判定、模型结构与级联阈值、预处理口径、卷积示意、各阶段在做什么，以及"板端为什么会卡死""模型怎么压缩后传到板子上""非健康召回率是多少"这类项目历史与结论问题。
 
 同一个面板也以整页形式提供在 `/assistant`，两边代码与能力一致；三维演示页里的悬浮窗是它的浮动形态。
+
+创建与配置步骤见 [`docs/tomato-agent.md`](docs/tomato-agent.md)：英文优先、中英对照，含索引构建、配置写法、接口契约、
+成本控制、排错，以及**从离线发布包中单独取出该智能体**部署的方法。
 支持 `?stage=n` 定位当前阶段（`/assistant?stage=4`）。
 
 #### API 写在这里
