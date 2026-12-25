@@ -15,7 +15,7 @@ React 19 + TypeScript + Vite 前端，Go 后端通过 ONNX Runtime 在 CPU 上�
 | `D:\frontss\app\dist\runtime` | 运行资源：`models\pc\{tomato,symptoms}.onnx`、`samples\`、`reference\`、`manifest.json` |
 | `D:\frontss\app\server` | Go 服务端源码（`internal\ort`、`internal\vision`、`internal\model`、`internal\board`、`internal\api`） |
 | `D:\frontss\app\web` | 前端源码（`src\views`、`src\three`、`src\lib`、`src\components`） |
-| `D:\frontss\app\dist-tomato-leaf-offline.zip` | **离线发布包**（26.26 MB）：`<包>\runtime`、`<包>\web`、`tomato-server.exe`、ONNX Runtime DLL，解压即用 |
+| `D:\frontss\app\dist-tomato-leaf-offline.zip` | **离线发布包**（27.33 MB）：`<包>\runtime`、`<包>\web`、`tomato-server.exe`、ONNX Runtime DLL，解压即用 |
 | `D:\frontss\app\docs\recordings` | 验收取证：`stage-1..8.png` 阶段截图、`demo-stage1-8.webm` 完整演示录屏 |
 | `D:\frontss\app\docs\项目全过程会话记录.md` | 项目全过程会话记录（板端部署、卡死排查、量化与剪枝方案），已并入知识库 |
 | `D:\frontss\app\runtime\knowledge\index.json` | **知识库索引**（项目资料的离线检索索引），随发布包分发到 `dist\runtime\knowledge\` |

@@ -15,7 +15,7 @@ The three windows and the API are served from the same origin and listen on `127
 | `D:\frontss\app\dist\runtime` | Runtime assets: `models\pc\{tomato,symptoms}.onnx`, `samples\`, `reference\`, `manifest.json` |
 | `D:\frontss\app\server` | Go server source (`internal\ort`, `internal\vision`, `internal\model`, `internal\board`, `internal\api`) |
 | `D:\frontss\app\web` | Frontend source (`src\views`, `src\three`, `src\lib`, `src\components`) |
-| `D:\frontss\app\dist-tomato-leaf-offline.zip` | **Offline release package** (26.26 MB): `<pkg>\runtime`, `<pkg>\web`, `tomato-server.exe`, the ONNX Runtime DLL — unzip and run |
+| `D:\frontss\app\dist-tomato-leaf-offline.zip` | **Offline release package** (27.33 MB): `<pkg>\runtime`, `<pkg>\web`, `tomato-server.exe`, the ONNX Runtime DLL — unzip and run |
 | `D:\frontss\app\docs\recordings` | Acceptance evidence: `stage-1..8.png` stage screenshots, `demo-stage1-8.webm` full demo recording |
 | `D:\frontss\app\docs\项目全过程会话记录.md` | Full project session log (board deployment, freeze investigation, quantization and pruning), already merged into the knowledge base |
 | `D:\frontss\app\runtime\knowledge\index.json` | **Knowledge-base index** (offline search index over the project material), shipped in the release package under `dist\runtime\knowledge\` |
