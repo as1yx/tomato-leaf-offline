@@ -242,8 +242,11 @@ export function LiveView() {
         audio: false,
       };
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
-      streamRef.current = stream;
+      // changeSource() stops the tracks of whatever stream streamRef still
+      // points at, so the new stream may only be handed over afterwards.
+      // Assigning it before that would release the camera again at once.
       changeSource("camera");
+      streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
