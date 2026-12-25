@@ -19,6 +19,10 @@ type Link struct {
 	lastRaw []byte
 }
 
+// SettleDelay is the time the board needs after the port was opened
+// before it answers the first command.
+const SettleDelay = 400 * time.Millisecond
+
 // NewLink wraps a serial port.
 func NewLink(port Port) *Link {
 	return &Link{port: port, readTO: time.Second, writeTO: 8 * time.Second}
@@ -81,7 +85,16 @@ func (l *Link) Descriptor() ([]byte, error) {
 }
 
 // VerifyDescriptor checks that the descriptor belongs to the expected board.
+// The board answers the descriptor query only after the version query, in
+// the same order as the reference implementation uses.
 func (l *Link) VerifyDescriptor() error {
+	version, err := l.Version()
+	if err != nil {
+		return err
+	}
+	if len(version) != 12 {
+		return fmt.Errorf("no CanMV IDE version response")
+	}
 	data, err := l.Descriptor()
 	if err != nil {
 		return err

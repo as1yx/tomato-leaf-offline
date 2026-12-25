@@ -107,9 +107,7 @@ var ErrBusy = fmt.Errorf("the board is busy")
 // Attach connects to a board that already runs the mirror program. The
 // program is never stopped by this application.
 func (h *Hub) Attach(portName string) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if h.link != nil {
+	if h.Connected() {
 		return fmt.Errorf("a board is already connected")
 	}
 	port, err := OpenPort(portName)
@@ -121,11 +119,8 @@ func (h *Hub) Attach(portName string) error {
 
 // attachPort attaches to a board that already runs the mirror program.
 func (h *Hub) attachPort(port Port, portName string) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if h.link != nil {
-		return fmt.Errorf("a board is already connected")
-	}
+	// The handshake talks to the board and waits for it, so it runs
+	// without the lock. Only the new state is committed under the lock.
 	link := NewLink(port)
 	if err := link.VerifyDescriptor(); err != nil {
 		link.Close()
@@ -140,6 +135,12 @@ func (h *Hub) attachPort(port Port, portName string) error {
 		link.Close()
 		return fmt.Errorf("%w: the board does not run the mirror program", ErrBusy)
 	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.link != nil {
+		link.Close()
+		return fmt.Errorf("a board is already connected")
+	}
 	h.link = link
 	h.portName = portName
 	h.started = false
@@ -153,9 +154,7 @@ func (h *Hub) attachPort(port Port, portName string) error {
 
 // Start connects to an idle board and sends the fixed RAM script.
 func (h *Hub) Start(portName string, script []byte) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if h.link != nil {
+	if h.Connected() {
 		return fmt.Errorf("a board is already connected")
 	}
 	port, err := OpenPort(portName)
@@ -167,11 +166,8 @@ func (h *Hub) Start(portName string, script []byte) error {
 
 // startPort starts the packaged RAM script on an idle board.
 func (h *Hub) startPort(port Port, portName string, script []byte) error {
-	h.mu.Lock()
-	defer h.mu.Unlock()
-	if h.link != nil {
-		return fmt.Errorf("a board is already connected")
-	}
+	// The handshake talks to the board and waits for it, so it runs
+	// without the lock. Only the new state is committed under the lock.
 	link := NewLink(port)
 	if err := link.VerifyDescriptor(); err != nil {
 		link.Close()
@@ -193,6 +189,12 @@ func (h *Hub) startPort(port Port, portName string, script []byte) error {
 	if err := link.RunScript(script); err != nil {
 		link.Close()
 		return err
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.link != nil {
+		link.Close()
+		return fmt.Errorf("a board is already connected")
 	}
 	h.link = link
 	h.portName = portName

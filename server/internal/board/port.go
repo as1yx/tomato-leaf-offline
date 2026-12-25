@@ -97,5 +97,10 @@ func OpenPort(name string) (Port, error) {
 		return nil, err
 	}
 	port.SetReadTimeout(time.Second)
+	// The board needs a moment to bring up its USB service after the port
+	// was opened, and it may have sent a banner that has to be dropped
+	// before the first command.
+	time.Sleep(SettleDelay)
+	port.ResetInputBuffer()
 	return port, nil
 }
