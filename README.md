@@ -38,6 +38,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\frontss\app\start.ps1
 
 加 `-OpenBrowser` 会自动用默认浏览器打开这些地址。端口冲突时用 `-Addr 127.0.0.1:8090` 换端口。
 
+### 2.1 运行时依赖与「为什么不用 Docker」
+
+运行时只有四样东西，全部在 `dist\` 里，没有数据库、消息队列或外部服务：
+
+| 组成 | 大小 | 说明 |
+| --- | --- | --- |
+| `tomato-server.exe` | 10.31 MB | Go 静态编译（`CGO_ENABLED=0`、`GOOS=windows`、`GOARCH=amd64`），不依赖 libc |
+| `onnxruntime.dll` + `onnxruntime_providers_shared.dll` | 19.65 MB | ONNX Runtime 1.32.0，由 `-dll` 参数指定路径、运行时动态加载 |
+| `dist\web\` 6 个静态文件 | 约 1.2 MB | 前端构建产物，由 Go 服务同源托管；Node 只在构建时用一次 |
+| `dist\runtime\` | — | 模型、样例、参考张量、知识库索引、`agent.json` |
+
+换机器部署 = 拷 `dist\` 目录 + 一条 `start.ps1`，不需要装 Node、Python、数据库或容器。唯一的网络依赖是可选的大模型 API：未配置或调用失败时自动回落本地知识库。
+
+**本仓库不提供 Dockerfile，边界如下：**
+
+1. `server/internal/ort/ort.go` 通过 `golang.org/x/sys/windows` 用 Windows 加载器动态载入 `onnxruntime.dll`（为的是无 cgo、无编译器）。实测 `GOOS=linux go build ./cmd/tomato-server` 直接失败：`build constraints exclude all Go files in golang.org/x/sys/windows`。要做 Linux 镜像，需先加 `ort_linux.go`（build tag + dlopen）并配 Linux 版 `libonnxruntime.so`，本仓库未提供。
+2. Windows 容器可以零改代码复用现有 exe，但基础镜像 5–6 GB，且宿主机需 Windows 专业版/企业版（家庭版不支持 Windows 容器）。
+3. 板端（CanMV / MicroPython）本来也不在容器里，端侧流程与 Docker 无关。
+
 ## 3. 三个窗口
 
 ### /demo —— 三维识别演示（React Three Fiber）
