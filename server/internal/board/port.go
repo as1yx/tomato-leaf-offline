@@ -32,27 +32,56 @@ func ListDevices() ([]Device, error) {
 	if err != nil {
 		return nil, err
 	}
+	return selectBoards(ports, usbIDLookup()), nil
+}
+
+// selectBoards keeps the ports whose USB identifiers are the ones of the
+// board. The identifiers are read from the port name when the platform
+// reports them there, otherwise they are looked up. The lookup matters on
+// Windows, where the port name is the plain name and carries no USB
+// identifiers at all.
+func selectBoards(ports []string, lookup func(string) (int, int)) []Device {
 	var out []Device
 	for _, name := range ports {
-		vid, pid := 0, 0
-		for _, item := range strings.Split(name, " ") {
-			parts := strings.Split(item, "=")
-			if len(parts) != 2 {
-				continue
-			}
-			switch strings.ToLower(parts[0]) {
-			case "vid":
-				fmt.Sscanf(parts[1], "%04x", &vid)
-			case "pid":
-				fmt.Sscanf(parts[1], "%04x", &pid)
-			}
+		vid, pid := parseIDs(name)
+		if vid == 0 || pid == 0 {
+			vid, pid = lookup(name)
 		}
-		if vid == VendorID && pid == ProductID {
-			out = append(out, Device{Port: name, VID: vid, PID: pid})
+		if vid != VendorID || pid != ProductID {
+			continue
 		}
+		out = append(out, Device{Port: basePortName(name), VID: vid, PID: pid})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Port < out[j].Port })
-	return out, nil
+	return out
+}
+
+// parseIDs reads the identifiers from a port name in the style that Linux
+// uses, for example "COM3 vid=1209 pid=abd1".
+func parseIDs(name string) (int, int) {
+	vid, pid := 0, 0
+	for _, item := range strings.Split(name, " ") {
+		parts := strings.Split(item, "=")
+		if len(parts) != 2 {
+			continue
+		}
+		switch strings.ToLower(parts[0]) {
+		case "vid":
+			fmt.Sscanf(parts[1], "%04x", &vid)
+		case "pid":
+			fmt.Sscanf(parts[1], "%04x", &pid)
+		}
+	}
+	return vid, pid
+}
+
+// basePortName drops the identifier suffix from a port name, because the
+// name has to stay usable for opening the port.
+func basePortName(name string) string {
+	if index := strings.Index(name, " vid="); index > 0 {
+		return name[:index]
+	}
+	return name
 }
 
 // OpenPort opens a serial port with the speed of the CanMV IDE protocol.
